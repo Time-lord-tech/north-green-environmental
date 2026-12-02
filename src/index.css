@@ -1,11 +1,9 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
-
 @theme {
   --font-heading: 'Lexend', sans-serif;
   --font-body: 'Source Sans 3', sans-serif;
-  
+
   --animate-marquee: marquee var(--duration) linear infinite;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
 
@@ -21,65 +19,66 @@
 
 @layer base {
   :root {
-    --bg-main: #F8FAFC;         /* slate-50 */
-    --text-main: #1E293B;       /* slate-800 */
-    --text-muted: #64748B;      /* slate-500 */
-    
-    --brand-dark: #064E3B;      /* emerald-900 (Corporate Green) */
-    --brand-primary: #047857;   /* emerald-600 */
-    --brand-light: #A7F3D0;     /* emerald-200 */
-    
-    --brand-slate: #334155;     /* slate-700 */
-    --brand-slate-light: #94A3B8; /* slate-400 */
-    
-    --accent: #F97316;          /* orange-500 (Safety Orange) */
-    --accent-hover: #EA580C;    /* orange-600 */
-    
-    /* Layout Variables */
+    --bg-main: #F8FAFC;
+    --text-main: #1E293B;
+    --text-muted: #475569;
+    --brand-dark: #064E3B;
+    --brand-primary: #047857;
+    --brand-light: #A7F3D0;
+    --brand-slate: #334155;
+    --brand-slate-light: #94A3B8;
+    --accent: #EA580C;
+    --accent-hover: #C2410C;
     --navbar-height: 5rem;
     --section-gap: 6rem;
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
     --radius-lg: 1rem;
-    
-    /* Container max width for consistency */
-    --max-content-width: 80rem; /* 1280px */
-  }
-
-  .dark {
-    --bg-main: #0F172A;         /* slate-900 */
-    --text-main: #F1F5F9;       /* slate-100 */
-    --text-muted: #94A3B8;      /* slate-400 */
-    
-    --brand-dark: #D1FAE5;      /* emerald-100 */
-    --brand-primary: #10B981;   /* emerald-500 */
-    --brand-light: #065F46;     /* emerald-800 */
-    
-    --brand-slate: #CBD5E1;     /* slate-300 */
-    
-    --accent: #FB923C;          /* orange-400 */
-    --accent-hover: #F97316;    /* orange-500 */
+    --max-content-width: 80rem;
   }
 
   * {
     box-sizing: border-box;
-    scroll-behavior: smooth;
+  }
+
+  html {
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: #047857 #f8fafc;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #047857;
+      border-radius: 999px;
+    }
   }
 
   body {
     background-color: var(--bg-main);
     color: var(--text-main);
     font-family: var(--font-body);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
-  
+
   h1, h2, h3, h4, h5, h6, .font-heading {
     font-family: var(--font-heading);
     letter-spacing: -0.025em;
     font-weight: 600;
+    text-wrap: balance;
   }
 
-  /* Selection color matching brand accent */
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background-color: #a7f3d0;
     color: #064e3b;
@@ -106,76 +105,182 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-height: 46px;
     padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-sm);
-    font-weight: 500;
-    transition-property: all;
-    transition-duration: 200ms;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 200ms ease, transform 150ms ease;
     background-color: var(--brand-primary);
     color: white;
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    box-shadow: 0 2px 8px rgba(4, 120, 87, 0.22);
   }
   .btn-primary:hover {
     background-color: var(--brand-dark);
   }
   .btn-primary:active {
-    transform: scale(0.95);
+    transform: scale(0.98);
   }
 
   .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-height: 46px;
     padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-sm);
-    font-weight: 500;
-    transition-property: all;
-    transition-duration: 200ms;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 200ms ease, color 200ms ease;
     background-color: white;
     color: var(--brand-dark);
-    border-width: 2px;
-    border-color: var(--brand-dark);
+    border: 2px solid var(--brand-dark);
   }
   .btn-secondary:hover {
     background-color: var(--brand-dark);
     color: white;
   }
-  .btn-secondary:active {
-    transform: scale(0.95);
-  }
-  
+
   .glass-panel {
-    background-color: rgb(255 255 255 / 0.8);
+    background-color: rgb(255 255 255 / 0.9);
     backdrop-filter: blur(16px);
-    border-width: 1px;
-    border-color: rgb(226 232 240 / 0.5);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgb(226 232 240 / 0.8);
+    box-shadow: 0 10px 25px -5px rgb(15 23 42 / 0.08);
+  }
+
+  .ng-input,
+  .ng-select,
+  .ng-textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    color: #0f172a;
+    font-size: max(1rem, 1em);
+    line-height: 1.45;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ng-input:focus-visible,
+  .ng-select:focus-visible,
+  .ng-textarea:focus-visible {
+    outline: none;
+    border-color: #047857;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  }
+
+  .ng-input:user-invalid,
+  .ng-textarea:user-invalid {
+    border-color: #dc2626;
+  }
+
+  .ng-textarea {
+    min-height: 112px;
+    resize: vertical;
+    field-sizing: content;
   }
 }
 
-@layer utilities {
-  /* Blueprint Noise texture overlay */
-  .noise-bg {
-    position: relative;
-  }
-  
-  .noise-bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    opacity: 0.025;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  }
+/* Native Top-Layer Dialogs */
+dialog.ng-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  width: min(400px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: #064E3B;
+  color: #f8fafc;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 
-  .content-z {
-    position: relative;
-    z-index: 10;
+dialog.ng-modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 1.5rem;
+  width: min(640px, calc(100vw - 2rem));
+  max-height: min(88dvh, 760px);
+  background: #0f172a;
+  color: #f8fafc;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+
+dialog.ng-drawer::backdrop,
+dialog.ng-modal::backdrop {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+@media (max-width: 640px) {
+  dialog.ng-modal {
+    margin: auto 0 0 0;
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 86dvh;
+    border-radius: 1.5rem 1.5rem 0 0;
+    border-bottom: none;
   }
 }
 
-/* Lenis Smooth Scroll Foundation */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body:has(dialog[open]) .ng-handheld-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+.ng-handheld-dock {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .ng-handheld-dock {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    background: rgba(6, 78, 59, 0.96);
+    border: 1px solid rgba(167, 243, 208, 0.35);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.3);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .ng-dock-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 44px;
+    border-radius: 999px;
+    color: #ecfdf5;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .ng-dock-item--cta {
+    background: #ffffff;
+    color: #064e3b;
+  }
+
+  body {
+    padding-bottom: 5.5rem;
+  }
+}
+
 html.lenis {
   height: auto;
 }
@@ -184,14 +289,11 @@ html.lenis {
   scroll-behavior: auto !important;
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
