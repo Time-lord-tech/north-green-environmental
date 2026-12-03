@@ -125,9 +125,6 @@ export default function ServicesBento({ onSelectPermit }: ServicesBentoProps) {
   return (
     <section id="services" className="section-container py-20 sm:py-28">
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <p className="text-xs font-bold tracking-[0.24em] text-amber-700 uppercase mb-3">
-          The Compliance Suite
-        </p>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-slate-900 mb-4">
           Complete Environmental Risk Mitigation
         </h2>
@@ -149,15 +146,15 @@ export default function ServicesBento({ onSelectPermit }: ServicesBentoProps) {
                 className={`flex flex-1 w-full min-h-[6.5rem] rounded-xl bg-gradient-to-br ${item.gradient} items-center justify-between px-6`}
               >
                 {renderHeaderIcon(item)}
-                <span className="px-3 py-1 rounded-full bg-white/85 text-xs font-bold tracking-wider text-slate-800">
+                <span className="text-sm font-semibold text-slate-800">
                   {item.permitCode}
                 </span>
               </div>
             }
             icon={<ShieldCheck className="h-4 w-4 text-emerald-700" />}
             footer={
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
-                Inspect Requirements <ArrowUpRight className="w-3.5 h-3.5" />
+              <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-800">
+                Inspect requirements <ArrowUpRight className="w-4 h-4" />
               </span>
             }
           />

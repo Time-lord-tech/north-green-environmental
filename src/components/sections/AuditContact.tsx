@@ -216,10 +216,8 @@ export default function AuditContact({
         <div className="lg:col-span-5 bg-emerald-950 text-white p-6 sm:p-10 md:p-14 flex flex-col justify-between relative overflow-hidden">
           <div className="relative z-10 space-y-8">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-emerald-400 font-bold mb-2">
-                Region 2 Headquarters
-              </p>
-              <h3 className="text-2xl font-heading font-bold">Contact Details</h3>
+              <h3 className="text-2xl font-heading font-bold">Contact details</h3>
+              <p className="text-sm text-emerald-300 mt-1">Region 2 headquarters</p>
             </div>
 
             <div className="space-y-6">

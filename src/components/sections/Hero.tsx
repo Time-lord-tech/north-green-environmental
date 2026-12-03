@@ -20,63 +20,33 @@ export default function Hero() {
       >
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
           <div className="lg:col-span-6 z-10">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-semibold mb-6 shadow-sm border border-emerald-200"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-700 animate-pulse shrink-0" aria-hidden="true" />
-              <span>DENR-EMB Accredited Consultancy</span>
-            </motion.div>
-
             <motion.h1
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-[66px] font-heading font-bold text-slate-900 leading-[1.14] tracking-tight mb-6"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-heading font-bold text-slate-900 leading-[1.08] tracking-tight mb-6"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08 }}
+              transition={{ duration: 0.55 }}
             >
               Securing Your Future Through{' '}
-              <span className="text-emerald-700 relative inline-block">
-                Ironclad
-                <svg
-                  className="absolute -bottom-1 left-0 w-full h-2.5 text-amber-500"
-                  viewBox="0 0 100 10"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M0 5 Q 50 15 100 5"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    fill="transparent"
-                  />
-                </svg>
-              </span>{' '}
-              Compliance.
+              <span className="text-emerald-700">Ironclad</span> Compliance.
             </motion.h1>
 
             <motion.p
               className="text-base sm:text-lg text-slate-600 mb-8 max-w-xl leading-relaxed font-body"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
             >
-              The trusted environmental compliance partner for industrial, medical, and critical infrastructure facilities in Region 2. We navigate DENR-EMB regulations so your operations scale penalty-free.
+              DENR-EMB accredited environmental compliance for industrial, medical, and infrastructure facilities across Region 2.
             </motion.p>
 
             <motion.div
-              className="flex flex-wrap gap-3"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
             >
               <a href="#contact" className="btn-primary text-sm sm:text-base gap-2">
-                <span>Request Document Audit</span>
+                <span>Request document audit</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
-              <a href="#compliance" className="btn-secondary text-sm sm:text-base">
-                View Roadmap
               </a>
             </motion.div>
 
@@ -98,29 +68,23 @@ export default function Hero() {
                 className="object-cover w-full h-full"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/60 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 rounded-2xl bg-white/94 backdrop-blur-md p-4 flex flex-wrap items-center justify-between gap-3 border border-slate-200/80">
-                <div>
-                  <p className="text-[11px] uppercase tracking-wider text-emerald-800 font-bold">
-                    Jurisdiction Coverage
-                  </p>
-                  <p className="text-sm font-semibold text-slate-900">
-                    Isabela · Cagayan · Nueva Vizcaya · Quirino
-                  </p>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">
-                  ECC · CNC · SMR
-                </span>
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 rounded-2xl bg-white/95 backdrop-blur-md p-4 border border-slate-200/80">
+                <p className="text-sm font-semibold text-slate-900">
+                  Region 2 coverage: Isabela, Cagayan, Nueva Vizcaya, and Quirino
+                </p>
+                <p className="text-sm text-emerald-800 mt-0.5">
+                  ECC, CNC, Discharge Permits, SMR/CMR, and RA 6969 filings
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* TRUST MARQUEE */}
       <section className="bg-white border-y border-slate-200 py-10 relative overflow-hidden">
         <div className="text-center mb-6 px-4">
-          <span className="text-xs font-bold tracking-widest text-slate-500 uppercase">
-            Trusted by Region 2 Infrastructure &amp; Facilities
+          <span className="text-sm font-semibold text-slate-600">
+            Trusted by Region 2 infrastructure and healthcare facilities
           </span>
         </div>
         <Marquee className="w-full" pauseOnHover>
